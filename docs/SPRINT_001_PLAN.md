@@ -1,11 +1,25 @@
 # PARKLY — Sprint 001 Development Plan
 
 **Working name:** PARKLY  
-**Pilot:** Canterbury, Kent, United Kingdom  
+**Pilot:** Thanet, Kent, United Kingdom  
 **Initial platform:** iPhone  
 **Later platform:** Android  
 **Product direction:** Premium, modern, minimalist parking discovery  
 **Budget principle:** Keep initial infrastructure and operating costs low.
+
+## Why Thanet is the pilot
+
+Thanet is the chosen first pilot because it offers a useful mix of parking environments across Margate, Broadstairs, Ramsgate, Birchington, Westgate-on-Sea and surrounding areas: town centres, residential streets, seafronts, visitor destinations, public car parks and private parking opportunities.
+
+Thanet District Council publishes a parking-statistics page with a useful starting inventory: approximately 883 on-street pay-and-display bays, 778 spaces in residents' parking schemes, 1,930 spaces across 24 surface car parks, and 800 spaces across two multi-storey car parks. The district also has a council Traffic Orders map showing parking places and restrictions. These are inventory and regulatory sources, not live vacant-bay feeds.
+
+Sources to investigate and validate before importing data:
+- Thanet Council parking statistics: https://www.thanet.gov.uk/info-pages/parking-statistics/
+- Thanet Council car parks and free/time-limited parking: https://www.thanet.gov.uk/info-pages/car-parks/
+- Thanet Traffic Orders map: https://thanet.traffweb.app/traffweb/1/TrafficOrders
+- Thanet Council parking and roads hub: https://www.thanet.gov.uk/services/parking-and-roads/
+
+Canterbury remains a potential future comparison/expansion market, but it is not the initial pilot.
 
 ## Sprint 001 goal
 
@@ -30,7 +44,7 @@ Never imply that a static map pin proves a bay is currently vacant.
 
 ## MVP experience
 
-1. Open a map centred on the user's chosen area (initially Canterbury).
+1. Open a map centred on Thanet, with a pilot focus on Margate, Broadstairs and Ramsgate.
 2. See parking locations and individual bays where the underlying data supports that level of detail.
 3. Filter by on-street, public car park, private car park, and private space.
 4. Open a result to see restrictions, price information, source, last-updated time, and confidence/availability status.
@@ -41,9 +55,9 @@ Never imply that a static map pin proves a bay is currently vacant.
 
 - Product brief and scope (this document)
 - Initial technical architecture
+- Thanet parking inventory and data-source discovery checklist
 - Data-source and availability strategy
 - iPhone-first clickable prototype
-- Canterbury pilot discovery checklist
 - Privacy, safety, and data-quality considerations
 - Backlog for the next sprint
 
@@ -84,14 +98,15 @@ Availability should be time-bound. Expired observations become unknown, not avai
 ## Sprint 001 task sequence
 
 1. Confirm repository and development workflow.
-2. Add this product plan and a concise README.
-3. Scaffold the Expo + TypeScript app.
-4. Add a premium PARKLY design system and basic navigation.
-5. Build a Canterbury map screen with clearly labelled sample data (not real availability).
-6. Build a parking detail screen showing source, last update, restrictions, and status.
-7. Add an Apple Maps handoff for a selected coordinate.
-8. Document setup, environment variables, and how to run the prototype.
-9. Review the prototype on an iPhone and gather feedback before connecting real data.
+2. Keep the product brief and repository README aligned to Thanet.
+3. Review Thanet Council's published parking inventory, car park list, and Traffic Orders map; establish what can lawfully be reused and in what format.
+4. Scaffold the Expo + TypeScript app.
+5. Add a premium PARKLY design system and basic navigation.
+6. Build a Thanet map screen with clearly labelled sample data (not real availability).
+7. Build a parking detail screen showing source, last update, restrictions, and status.
+8. Add an Apple Maps handoff for a selected coordinate.
+9. Document setup, environment variables, and how to run the prototype.
+10. Review the prototype on an iPhone and gather feedback before connecting real data.
 
 ## Definition of done
 
