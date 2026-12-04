@@ -31,7 +31,7 @@ export default function App(){
   try{
    const permission=await Location.requestForegroundPermissionsAsync();
    if(!permission.granted){
-    Alert.alert('Location not enabled','Allow PARKLY to use your location in Settings, or keep exploring the Thanet map.');
+    Alert.alert('Location not enabled','Allow Bayzelo to use your location in Settings, or keep exploring the Thanet map.');
     return;
    }
    const position=await Location.getCurrentPositionAsync({accuracy:Location.Accuracy.Balanced});
@@ -54,7 +54,7 @@ export default function App(){
   try{await Linking.openURL(url)}catch{Alert.alert('Unable to open maps','Please try again.');}
  };
  return <SafeAreaView style={s.safe}><StatusBar barStyle="dark-content"/>
-  <View style={s.header}><View style={s.brandRow}><View style={s.logo}><Ionicons name="navigate" size={17} color="#fff"/></View><Text style={s.brand}>PARKLY</Text><View style={s.pilot}><View style={s.dot}/><Text style={s.pilotText}>THANET, KENT</Text></View></View><Text style={s.head}>Find your place to park.</Text><Text style={s.sub}>One map for street, public and private parking.</Text></View>
+  <View style={s.header}><View style={s.brandRow}><View style={s.logo}><Ionicons name="navigate" size={17} color="#fff"/></View><Text style={s.brand}>Bayzelo</Text><View style={s.pilot}><View style={s.dot}/><Text style={s.pilotText}>THANET, KENT</Text></View></View><Text style={s.head}>Find your place to park.</Text><Text style={s.sub}>One map for street, public and private parking.</Text></View>
   <View style={s.mapWrap}><MapView ref={mapRef} style={StyleSheet.absoluteFill} initialRegion={REGION} showsCompass={false} toolbarEnabled={false} onPress={()=>setSelected(null)}>{filter!=='Car park'&&visible.map(p=><Marker key={p.id} coordinate={{latitude:p.latitude,longitude:p.longitude}} onPress={()=>setSelected(p)} tracksViewChanges={false}><View style={[s.pin,selected?.id===p.id&&s.pinActive]}><Ionicons name={p.kind==='Private'?'home':p.kind==='Car park'?'business':'car'} size={15} color="#fff"/></View></Marker>)}{userPosition&&<Marker coordinate={userPosition} title="Your location" description="Your device location"><View style={s.userPin}><View style={s.userPinCore}/></View></Marker>}</MapView>
    <View style={s.mapTag}><Ionicons name="map-outline" size={14} color="#294638"/><Text style={s.mapTagText}>THANET PILOT</Text></View>
    <Pressable accessibilityRole="button" accessibilityLabel="Find my location" onPress={findMe} disabled={locating} style={s.locate}><Ionicons name="locate" size={19} color="#244737"/><Text style={s.locateText}>{locating?'Locating…':'Near me'}</Text></Pressable>

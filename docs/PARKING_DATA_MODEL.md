@@ -1,8 +1,8 @@
-# PARKLY parking data model (working draft)
+# Bayzelo parking data model (working draft)
 
 ## Product rule
 
-A map pin is not proof that a space is available. PARKLY must distinguish a place where parking may exist from evidence that a particular space can be used now.
+A map pin is not proof that a space is available. Bayzelo must distinguish a place where parking may exist from evidence that a particular space can be used now.
 
 ## Core records
 
@@ -21,7 +21,7 @@ A map pin is not proof that a space is available. PARKLY must distinguish a plac
 | restrictions | Time limits, permits, vehicle limits, and other conditions |
 | tariff | Price rules with effective dates |
 | source_id | Source record and provenance |
-| verified_at | When PARKLY last checked the underlying facts |
+| verified_at | When Bayzelo last checked the underlying facts |
 
 ### Availability observation
 

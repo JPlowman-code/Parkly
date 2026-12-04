@@ -1,4 +1,4 @@
-# PARKLY
+# Bayzelo
 
 A smarter way to find parking across the UK.
 

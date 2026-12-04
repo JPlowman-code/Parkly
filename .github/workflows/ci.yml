@@ -1,4 +1,4 @@
-name: PARKLY checks
+name: Bayzelo checks
 
 on:
   pull_request:

@@ -1,4 +1,4 @@
-name: Deploy PARKLY preview
+name: Deploy Bayzelo preview
 on:
   push:
     branches: [sprint-001-thanet-app]

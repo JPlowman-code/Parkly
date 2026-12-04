@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "PARKLY",
-    "slug": "parkly",
+    "name": "Bayzelo",
+    "slug": "bayzelo",
     "version": "0.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
@@ -18,7 +18,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "PARKLY uses your location to centre the map and help you explore nearby parking."
+          "locationWhenInUsePermission": "Bayzelo uses your location to centre the map and help you explore nearby parking."
         }
       ]
     ]

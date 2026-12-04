@@ -4,7 +4,7 @@ Reviewed 4 December 2026 against Thanet District Council's published car-park ch
 
 ## What is included
 
-The first PARKLY directory import contains 23 council-listed car parks across Birchington, Westgate-on-Sea, Margate, Broadstairs and Ramsgate. It records only facts explicitly stated on the council page:
+The first Bayzelo directory import contains 23 council-listed car parks across Birchington, Westgate-on-Sea, Margate, Broadstairs and Ramsgate. It records only facts explicitly stated on the council page:
 
 - Published total spaces where stated.
 - Published Blue Badge / disabled bay count where stated.

@@ -1,6 +1,6 @@
-# PARKLY — Sprint 001 Development Plan
+# Bayzelo — Sprint 001 Development Plan
 
-**Working name:** PARKLY  
+**Working name:** Bayzelo
 **Pilot:** Thanet, Kent, United Kingdom  
 **Initial platform:** iPhone  
 **Later platform:** Android  
@@ -27,7 +27,7 @@ Establish a clear, buildable product foundation and a first iPhone-friendly prot
 
 ## Product scope
 
-PARKLY aims to help drivers discover and navigate to parking options across on-street parking bays, public car parks, private car parks, and private driveways or other bookable private spaces.
+Bayzelo aims to help drivers discover and navigate to parking options across on-street parking bays, public car parks, private car parks, and private driveways or other bookable private spaces.
 
 The long-term ambition is bay-level availability where trustworthy data exists. Availability must be labelled by source and confidence; do not present an unverified space as definitely free.
 
@@ -101,7 +101,7 @@ Availability should be time-bound. Expired observations become unknown, not avai
 2. Keep the product brief and repository README aligned to Thanet.
 3. Review Thanet Council's published parking inventory, car park list, and Traffic Orders map; establish what can lawfully be reused and in what format.
 4. Scaffold the Expo + TypeScript app.
-5. Add a premium PARKLY design system and basic navigation.
+5. Add a premium Bayzelo design system and basic navigation.
 6. Build a Thanet map screen with clearly labelled sample data (not real availability).
 7. Build a parking detail screen showing source, last update, restrictions, and status.
 8. Add an Apple Maps handoff for a selected coordinate.

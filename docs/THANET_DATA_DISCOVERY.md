@@ -58,4 +58,4 @@ Ask Thanet District Council for:
 
 ## Next technical step
 
-Once a permitted dataset and its schema are obtained, import it into staging tables first, validate geometry and duplicates, preserve provenance, and only then publish verified locations into the PARKLY map.
+Once a permitted dataset and its schema are obtained, import it into staging tables first, validate geometry and duplicates, preserve provenance, and only then publish verified locations into the Bayzelo map.
