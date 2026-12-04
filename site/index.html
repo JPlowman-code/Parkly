@@ -32,38 +32,42 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1p
 <label class="accessible-filter"><input id="saved-only" type="checkbox"> Saved only</label>
 </div>
 <p class="save-status" id="save-status" role="status"></p>
-<div class="summary"><strong id="count" role="status">Thanet car parks</strong><span>Official council directory</span></div>
+<div class="summary"><strong id="count" role="status">Thanet car parks</strong><span id="directory-summary">Official council directory</span></div>
 <section class="cards" id="cards"></section>
 <p class="disclaimer">Bayzelo is an independent parking discovery prototype. Capacities and tariff notes are based on Thanet District Council's published information. Live spaces are not available in this version — availability is currently unknown. Always check signs and payment terms before parking.</p>
 </main>
 <footer><a href="https://www.thanet.gov.uk/info-pages/car-park-charges/" target="_blank" rel="noreferrer">Parking information source: Thanet District Council ↗</a></footer>
 <script>
+// Park coordinates are pins from the council's public Find a car park map:
+// https://www.thanet.gov.uk/info-pages/car-parks/
+// Coordinates are published map pins from https://www.thanet.gov.uk/info-pages/car-parks/.
 const parks=[
-['Albion Road Car Park','Birchington',54,4,'Up to 15 hours £7.00','albion-road-birchington'],
-['Alpha Road Car Park','Birchington',43,3,'Up to 15 hours £7.00','alpha-road-birchington'],
-['St Mildreds Bay','Westgate-on-Sea',63,5,'Seasonal charges Apr–Oct; free for cars Nov–Mar','st-mildreds-bay-westgate'],
-['Barnes Car Park','Margate',137,5,'Seasonal charges Apr–Oct; free for cars Nov–Mar','barnes-margate'],
-['Harold Road Car Park','Margate',63,3,'Free parking on Saturdays','harold-road-margate'],
-['Harbour Arm Car Park','Margate',42,null,'Cashless parking; seasonal tariffs apply','harbour-arm-margate'],
-['Market Street Car Park','Margate',67,2,'Up to 4 hours £7.60','market-street-margate'],
-['Mill Lane Multi-storey','Margate',432,17,'Free Saturdays · 7am–7pm · 1.95m height limit','mill-lane-margate'],
-['Trinity Square Car Park','Margate',92,6,'Closed 7pm–7am · 1.95m height limit','trinity-square-margate'],
-['Joss Bay Car Park','Broadstairs',194,4,'Seasonal charges Apr–Oct; free for cars Nov–Mar','joss-bay-broadstairs'],
-['Albion Street Car Park','Broadstairs',81,5,'Seasonal tariff; higher summer rates apply','albion-street-broadstairs'],
-['Chandos Square Car Park','Broadstairs',31,null,'Seasonal tariff; higher summer rates apply','chandos-square-broadstairs'],
-['Crofts Place Car Park','Broadstairs',50,3,'Up to 4 hours £7.60','crofts-place-broadstairs'],
-['St Peters Park Road Car Park','Broadstairs',79,7,'Free parking on Saturdays','st-peters-park-road-broadstairs'],
-['Vere Road Car Park','Broadstairs',47,4,'Coach parking permitted','vere-road-broadstairs'],
-['Albion Place Car Park','Ramsgate',20,2,'Up to 15 hours £9.00','albion-place-ramsgate'],
-['Cannon Road Car Park','Ramsgate',230,5,'Free parking on Saturdays','cannon-road-ramsgate'],
-['Cavendish Street Car Park','Ramsgate',28,2,'Up to 4 hours £7.60','cavendish-street-ramsgate'],
-['Meeting Street Car Park','Ramsgate',39,2,'Up to 4 hours £7.60','meeting-street-ramsgate'],
-['Marina Esplanade Car Park','Ramsgate',244,2,'Up to 15 hours £7.00','marina-esplanade-ramsgate'],
-['Queen Street / Elms Avenue Car Park','Ramsgate',23,2,'Up to 15 hours £9.00','queen-street-elms-ramsgate'],
-['Staffordshire Street Car Park','Ramsgate',200,10,'Up to 15 hours £9.00','staffordshire-street-ramsgate'],
-['Royal Harbour Multi-storey','Ramsgate',394,22,'1.95m height limit · ground floor 24 hours','royal-harbour-ramsgate']
+['Albion Road Car Park','Birchington',54,4,'Up to 15 hours £7.00','albion-road-birchington',51.374984,1.308558],
+['Alpha Road Car Park','Birchington',43,3,'Up to 15 hours £7.00','alpha-road-birchington',51.376380,1.304690],
+['St Mildreds Bay','Westgate-on-Sea',63,5,'Seasonal charges Apr–Oct; free for cars Nov–Mar','st-mildreds-bay-westgate',51.384880,1.345430],
+['Barnes Car Park','Margate',137,5,'Seasonal charges Apr–Oct; free for cars Nov–Mar','barnes-margate',51.386802,1.353309],
+['Harold Road Car Park','Margate',63,3,'Free parking on Saturdays','harold-road-margate',51.388480,1.399560],
+['Harbour Arm Car Park','Margate',42,null,'Cashless parking; seasonal tariffs apply','harbour-arm-margate',51.391180,1.381220],
+['Market Street Car Park','Margate',67,2,'Up to 4 hours £7.60','market-street-margate',51.389210,1.381320],
+['Mill Lane Multi-storey','Margate',432,17,'Free Saturdays · 7am–7pm · 1.95m height limit','mill-lane-margate',51.385810,1.382730],
+['Trinity Square Car Park','Margate',92,6,'Closed 7pm–7am · 1.95m height limit','trinity-square-margate',51.390770,1.385680],
+['Joss Bay Car Park','Broadstairs',194,4,'Seasonal charges Apr–Oct; free for cars Nov–Mar','joss-bay-broadstairs',51.378703,1.445953],
+['Albion Street Car Park','Broadstairs',81,5,'Seasonal tariff; higher summer rates apply','albion-street-broadstairs',51.359520,1.442960],
+['Chandos Square Car Park','Broadstairs',31,null,'Seasonal tariff; higher summer rates apply','chandos-square-broadstairs',51.357210,1.441310],
+['Crofts Place Car Park','Broadstairs',50,3,'Up to 4 hours £7.60','crofts-place-broadstairs',51.359190,1.439200],
+['St Peters Park Road Car Park','Broadstairs',79,7,'Free parking on Saturdays','st-peters-park-road-broadstairs',51.361280,1.432862],
+['Vere Road Car Park','Broadstairs',47,4,'Coach parking permitted','vere-road-broadstairs',51.360060,1.438020],
+['Albion Place Car Park','Ramsgate',20,2,'Up to 15 hours £9.00','albion-place-ramsgate',51.333340,1.422100],
+['Cannon Road Car Park','Ramsgate',230,5,'Free parking on Saturdays','cannon-road-ramsgate',51.335990,1.414350],
+['Cavendish Street Car Park','Ramsgate',28,2,'Up to 4 hours £7.60','cavendish-street-ramsgate',51.334150,1.417900],
+['Meeting Street Car Park','Ramsgate',39,2,'Up to 4 hours £7.60','meeting-street-ramsgate',51.334690,1.416030],
+['Marina Esplanade Car Park','Ramsgate',244,2,'Up to 15 hours £7.00','marina-esplanade-ramsgate',51.335280,1.427820],
+['Queen Street / Elms Avenue Car Park','Ramsgate',23,2,'Up to 15 hours £9.00','queen-street-elms-ramsgate',51.332670,1.416970],
+['Staffordshire Street Car Park','Ramsgate',200,10,'Up to 15 hours £9.00','staffordshire-street-ramsgate',51.334690,1.420480],
+['Royal Harbour Multi-storey','Ramsgate',394,22,'1.95m height limit · ground floor 24 hours','royal-harbour-ramsgate',51.332710,1.418050]
 ];
 let town='All', query='';
+const nearbyDistances=new Map();
 const cards=document.getElementById('cards');
 const useAppleMaps=/iPhone|iPad|iPod/.test(navigator.userAgent) ||
   (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
@@ -82,6 +86,15 @@ try {
 } catch {
   // The directory also works when browser storage is unavailable.
 }
+function distanceInMiles(origin, latitude, longitude){
+  const radians=Math.PI/180;
+  const latDelta=(latitude-origin.latitude)*radians;
+  const lonDelta=(longitude-origin.longitude)*radians;
+  const arc=Math.sin(latDelta/2)**2 +
+    Math.cos(origin.latitude*radians)*Math.cos(latitude*radians)*Math.sin(lonDelta/2)**2;
+  return 3958.76*2*Math.asin(Math.sqrt(Math.min(1,arc)));
+}
+
 function render(){
 const list=parks.filter(([name,area,,accessibleBays,,id])=>
   (town==='All'||area===town) &&
@@ -89,12 +102,21 @@ const list=parks.filter(([name,area,,accessibleBays,,id])=>
   (!accessibleOnly.checked || (accessibleBays !== null && accessibleBays > 0)) &&
   (!savedOnly.checked || savedParks.has(id))
 );
+if(nearbyDistances.size){
+  list.sort((first,second)=>nearbyDistances.get(first[5])-nearbyDistances.get(second[5]));
+}
+document.getElementById('directory-summary').textContent=nearbyDistances.size
+  ? 'Closest first · straight-line distance'
+  : 'Official council directory';
 document.getElementById('count').textContent=list.length+(list.length===1?' car park':' car parks');cards.innerHTML=list.length?list.map(p=>{const saved=savedParks.has(p[5]);
+const distance=nearbyDistances.get(p[5]);
+const distanceLabel=distance===undefined?'':'<span class="pill">'+
+  (distance<0.1?'&lt;0.1':distance.toFixed(1))+' mi away</span>';
 const query=encodeURIComponent(p[0]+', '+p[1]+', Kent, UK');
 const directionsUrl=useAppleMaps
   ? 'https://maps.apple.com/?daddr='+query+'&dirflg=d'
   : 'https://www.google.com/maps/search/?api=1&query='+query;
-return '<article class="card"><div class="top"><div class="symbol">▣</div><div style="min-width:0"><div class="name">'+p[0]+'</div><div class="townlabel">'+p[1]+' · Council car park</div></div><div class="space">'+p[2]+'<small>published spaces</small></div></div><div class="meta"><span class="pill">'+(p[3]===null?'Accessible bays not listed':p[3]+' accessible bays')+'</span><span class="pill">Public parking</span></div><div class="note">'+p[4]+'</div><div class="bottom"><span class="unknown">Availability unknown</span><div class="card-actions"><button class="save" type="button" data-save="'+p[5]+'" aria-label="Save '+p[0]+'" aria-pressed="'+saved+'">'+(saved?'Saved':'Save')+'</button><a class="maplink" href="'+directionsUrl+'" target="_blank" rel="noreferrer">Directions ↗</a></div></div></article>'}).join(''):
+return '<article class="card"><div class="top"><div class="symbol">▣</div><div style="min-width:0"><div class="name">'+p[0]+'</div><div class="townlabel">'+p[1]+' · Council car park</div></div><div class="space">'+p[2]+'<small>published spaces</small></div></div><div class="meta"><span class="pill">'+(p[3]===null?'Accessible bays not listed':p[3]+' accessible bays')+'</span><span class="pill">Public parking</span>'+distanceLabel+'</div><div class="note">'+p[4]+'</div><div class="bottom"><span class="unknown">Availability unknown</span><div class="card-actions"><button class="save" type="button" data-save="'+p[5]+'" aria-label="Save '+p[0]+'" aria-pressed="'+saved+'">'+(saved?'Saved':'Save')+'</button><a class="maplink" href="'+directionsUrl+'" target="_blank" rel="noreferrer">Directions ↗</a></div></div></article>'}).join(''):
   savedOnly.checked ? '<div class="empty">'+(savedParks.size?'No saved car parks match these filters.':'No saved car parks yet. Turn off Saved only and tap Save on a car park.')+'</div>' :
   accessibleOnly.checked ? '<div class="empty">No matching car parks have published accessible bays.</div>' : '<div class="empty">No car parks match that search.</div>';
 }
@@ -131,6 +153,10 @@ nearButton.addEventListener('click',()=>{
   nearButton.disabled=true;
   nearStatus.textContent='Finding your location…';
   navigator.geolocation.getCurrentPosition(({coords})=>{
+    for(const [,,,,,id,latitude,longitude] of parks){
+      nearbyDistances.set(id,distanceInMiles(coords,latitude,longitude));
+    }
+    render();
     const position=coords.latitude+','+coords.longitude;
     const link=document.createElement('a');
     link.href=useAppleMaps
@@ -142,11 +168,13 @@ nearButton.addEventListener('click',()=>{
     nearStatus.replaceChildren(link);
     nearButton.disabled=false;
   },error=>{
+    nearbyDistances.clear();
+    render();
     nearStatus.textContent=error.code===1
       ? 'Location access is off. Allow it in your browser or search for a town.'
       : 'Could not find your location. Try again or search for a town.';
     nearButton.disabled=false;
-  },{timeout:10000,maximumAge:60000});
+  },{timeout:10000,maximumAge:0});
 });
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 render();
