@@ -6,10 +6,7 @@
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true,
-      "infoPlist": {
-        "NSLocationWhenInUseUsageDescription": "PARKLY uses your location to find parking nearby."
-      }
+      "supportsTablet": true
     },
     "android": {
       "permissions": [
@@ -18,7 +15,12 @@
       ]
     },
     "plugins": [
-      "expo-location"
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "PARKLY uses your location to centre the map and help you explore nearby parking."
+        }
+      ]
     ]
   }
 }
