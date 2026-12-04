@@ -43,7 +43,12 @@ export default function App(){
    Alert.alert('Could not get your location','Please check that Location Services are enabled and try again.');
   }finally{setLocating(false);}
  };
- const openCarPark=async(name:string,town:string)=>{\n  const query=encodeURIComponent(name+', '+town+', Kent, UK');\n  const url=Platform.OS==='ios'?`http://maps.apple.com/?q=${query}`:`https://www.google.com/maps/search/?api=1&query=${query}`;\n  try{await Linking.openURL(url)}catch{Alert.alert('Unable to open maps','Please try again.');}\n };\n const directions=async(p:Place)=>{
+ const openCarPark=async(name:string,town:string)=>{
+  const query=encodeURIComponent(name+', '+town+', Kent, UK');
+  const url=Platform.OS==='ios'?`http://maps.apple.com/?q=${query}`:`https://www.google.com/maps/search/?api=1&query=${query}`;
+  try{await Linking.openURL(url)}catch{Alert.alert('Unable to open maps','Please try again.');}
+ };
+ const directions=async(p:Place)=>{
   const d=`${p.latitude},${p.longitude}`;
   const url=Platform.OS==='ios'? `http://maps.apple.com/?daddr=${d}`:`https://www.google.com/maps/dir/?api=1&destination=${d}`;
   try{await Linking.openURL(url)}catch{Alert.alert('Unable to open maps','Please try again.');}
