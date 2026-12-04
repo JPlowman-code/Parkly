@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173d2d"><meta name="description" content="Find public parking across Thanet with PARKLY.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg">
+<title>PARKLY — Parking in Thanet</title>
+<style>
+:root{--green:#173d2d;--green2:#28563f;--sage:#e8efe8;--paper:#f5f7f3;--ink:#18251d;--muted:#738077;--line:#e5eae3;--amber:#b17a3d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--green);color:white;padding:18px 20px 22px;position:sticky;top:0;z-index:5;box-shadow:0 5px 20px #102b1d22}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:3px;font-size:17px}.mark{width:32px;height:32px;border-radius:11px;background:#ffffff20;display:grid;place-items:center;font-size:17px}
+.kicker{font-size:10px;letter-spacing:1.5px;color:#b9d1bf;font-weight:800;margin-top:18px}.hero{font-size:27px;font-weight:750;letter-spacing:-1px;margin:5px 0}.sub{font-size:13px;color:#c5d4c9}
+main{max-width:760px;margin:auto;padding:16px 15px 100px}.search{display:flex;gap:8px;margin-bottom:13px}.search input{flex:1;min-width:0;border:1px solid var(--line);border-radius:14px;padding:14px 15px;font-size:14px;background:white;outline:none}.search button,.near{border:0;border-radius:13px;background:var(--green2);color:white;padding:0 15px;font-weight:700}
+.towns{display:flex;gap:8px;overflow:auto;padding:2px 0 13px;scrollbar-width:none}.town{white-space:nowrap;border:1px solid var(--line);background:white;color:#56645a;border-radius:22px;padding:9px 14px;font-size:12px;font-weight:650}.town.active{background:var(--green);color:white;border-color:var(--green)}
+.summary{display:flex;justify-content:space-between;align-items:center;margin:6px 2px 12px}.summary strong{font-size:16px}.summary span{font-size:11px;color:var(--muted)}
+.cards{display:grid;gap:10px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:0 3px 12px #142d1a08}.top{display:flex;gap:12px;align-items:center}.symbol{width:42px;height:42px;border-radius:14px;background:var(--sage);display:grid;place-items:center;font-size:20px;flex-shrink:0}.name{font-weight:750;font-size:15px}.townlabel{font-size:11px;color:var(--muted);margin-top:4px}.space{margin-left:auto;text-align:right;font-size:13px;font-weight:800;white-space:nowrap}.space small{display:block;font-size:10px;color:var(--muted);font-weight:500;margin-top:3px}.meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}.pill{font-size:10px;padding:6px 9px;border-radius:20px;background:#f1f4f0;color:#59685d}.note{font-size:11px;color:#647167;margin-top:11px;line-height:1.45}.bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:12px;padding-top:11px}.unknown{font-size:11px;color:var(--amber);font-weight:750}.maplink{color:var(--green);font-size:12px;font-weight:800;text-decoration:none}.disclaimer{font-size:10px;line-height:1.5;color:#89948b;text-align:center;margin:20px 5px}.empty{padding:30px;text-align:center;color:var(--muted);background:white;border-radius:18px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid var(--line);padding:10px 18px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}footer a{color:var(--green);font-size:11px;font-weight:700;text-decoration:none}
+@media(min-width:620px){header{padding-left:max(22px,calc((100vw - 720px)/2));padding-right:max(22px,calc((100vw - 720px)/2))}.cards{grid-template-columns:1fr 1fr}}
+</style></head>
+<body>
+<header><div class="brand"><div class="mark">⌖</div>PARKLY <span style="margin-left:auto;font-size:9px;letter-spacing:1.3px;color:#c4d8c9">THANET PILOT</span></div><div class="kicker">PARKING, MADE SIMPLER</div><div class="hero">Find your place to park.</div><div class="sub">Public parking across Thanet, all in one place.</div></header>
+<main>
+<div class="search"><input id="search" type="search" placeholder="Search a car park or town…" autocomplete="off"><button class="near" id="near">Near me</button></div>
+<nav class="towns" id="towns"><button class="town active" data-town="All">All areas</button><button class="town" data-town="Margate">Margate</button><button class="town" data-town="Broadstairs">Broadstairs</button><button class="town" data-town="Ramsgate">Ramsgate</button><button class="town" data-town="Birchington">Birchington</button><button class="town" data-town="Westgate-on-Sea">Westgate</button></nav>
+<div class="summary"><strong id="count">Thanet car parks</strong><span>Official council directory</span></div>
+<section class="cards" id="cards"></section>
+<p class="disclaimer">PARKLY is an independent parking discovery prototype. Capacities and tariff notes are based on Thanet District Council's published information. Live spaces are not available in this version — availability is currently unknown. Always check signs and payment terms before parking.</p>
+</main>
+<footer><a href="https://www.thanet.gov.uk/info-pages/car-park-charges/" target="_blank" rel="noreferrer">Parking information source: Thanet District Council ↗</a></footer>
+<script>
+const parks=[
+['Albion Road Car Park','Birchington',54,4,'Up to 15 hours £7.00'],
+['Alpha Road Car Park','Birchington',43,3,'Up to 15 hours £7.00'],
+['St Mildreds Bay','Westgate-on-Sea',63,5,'Seasonal charges Apr–Oct; free for cars Nov–Mar'],
+['Barnes Car Park','Margate',137,5,'Seasonal charges Apr–Oct; free for cars Nov–Mar'],
+['Harold Road Car Park','Margate',63,3,'Free parking on Saturdays'],
+['Harbour Arm Car Park','Margate',42,null,'Cashless parking; seasonal tariffs apply'],
+['Market Street Car Park','Margate',67,2,'Up to 4 hours £7.60'],
+['Mill Lane Multi-storey','Margate',432,17,'Free Saturdays · 7am–7pm · 1.95m height limit'],
+['Trinity Square Car Park','Margate',92,6,'Closed 7pm–7am · 1.95m height limit'],
+['Joss Bay Car Park','Broadstairs',194,4,'Seasonal charges Apr–Oct; free for cars Nov–Mar'],
+['Albion Street Car Park','Broadstairs',81,5,'Seasonal tariff; higher summer rates apply'],
+['Chandos Square Car Park','Broadstairs',31,null,'Seasonal tariff; higher summer rates apply'],
+['Crofts Place Car Park','Broadstairs',50,3,'Up to 4 hours £7.60'],
+['St Peters Park Road Car Park','Broadstairs',79,7,'Free parking on Saturdays'],
+['Vere Road Car Park','Broadstairs',47,4,'Coach parking permitted'],
+['Albion Place Car Park','Ramsgate',20,2,'Up to 15 hours £9.00'],
+['Cannon Road Car Park','Ramsgate',230,5,'Free parking on Saturdays'],
+['Cavendish Street Car Park','Ramsgate',28,2,'Up to 4 hours £7.60'],
+['Meeting Street Car Park','Ramsgate',39,2,'Up to 4 hours £7.60'],
+['Marina Esplanade Car Park','Ramsgate',244,2,'Up to 15 hours £7.00'],
+['Queen Street / Elms Avenue Car Park','Ramsgate',23,2,'Up to 15 hours £9.00'],
+['Staffordshire Street Car Park','Ramsgate',200,10,'Up to 15 hours £9.00'],
+['Royal Harbour Multi-storey','Ramsgate',394,22,'1.95m height limit · ground floor 24 hours']
+];
+let town='All', query='';
+const cards=document.getElementById('cards');
+function render(){const list=parks.filter(p=>(town==='All'||p[1]===town)&&p[0].toLowerCase().includes(query));document.getElementById('count').textContent=list.length+' car parks';cards.innerHTML=list.length?list.map(p=>{const q=encodeURIComponent(p[0]+', '+p[1]+', Kent, UK');return '<article class="card"><div class="top"><div class="symbol">▣</div><div style="min-width:0"><div class="name">'+p[0]+'</div><div class="townlabel">'+p[1]+' · Council car park</div></div><div class="space">'+p[2]+'<small>published spaces</small></div></div><div class="meta"><span class="pill">'+(p[3]===null?'Accessible bays not listed':p[3]+' accessible bays')+'</span><span class="pill">Public parking</span></div><div class="note">'+p[4]+'</div><div class="bottom"><span class="unknown">Availability unknown</span><a class="maplink" href="https://www.google.com/maps/search/?api=1&query='+q+'" target="_blank" rel="noreferrer">Directions ↗</a></div></article>'}).join(''):'<div class="empty">No car parks match that search.</div>'}
+document.getElementById('towns').addEventListener('click',e=>{const b=e.target.closest('button[data-town]');if(!b)return;town=b.dataset.town;document.querySelectorAll('.town').forEach(x=>x.classList.toggle('active',x===b));render()});
+document.getElementById('search').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render()});
+document.getElementById('near').addEventListener('click',()=>{if(!navigator.geolocation){alert('Location is not available in this browser.');return}navigator.geolocation.getCurrentPosition(pos=>{const url='https://www.google.com/maps/search/?api=1&query='+pos.coords.latitude+','+pos.coords.longitude;window.open(url,'_blank','noopener')},()=>alert('Please allow location access to use Near me.'))});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
+</script></body></html>
