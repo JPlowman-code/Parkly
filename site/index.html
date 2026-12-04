@@ -40,7 +40,6 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1p
 <script>
 // Park coordinates are pins from the council's public Find a car park map:
 // https://www.thanet.gov.uk/info-pages/car-parks/
-// Coordinates are published map pins from https://www.thanet.gov.uk/info-pages/car-parks/.
 const parks=[
 ['Albion Road Car Park','Birchington',54,4,'Up to 15 hours £7.00','albion-road-birchington',51.374984,1.308558],
 ['Alpha Road Car Park','Birchington',43,3,'Up to 15 hours £7.00','alpha-road-birchington',51.376380,1.304690],
@@ -69,6 +68,8 @@ const parks=[
 let town='All', query='';
 const nearbyDistances=new Map();
 const cards=document.getElementById('cards');
+const search=document.getElementById('search');
+const townButtons=document.querySelectorAll('.town');
 const useAppleMaps=/iPhone|iPad|iPod/.test(navigator.userAgent) ||
   (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
 const nearButton=document.getElementById('near');
@@ -120,8 +121,8 @@ return '<article class="card"><div class="top"><div class="symbol">▣</div><div
   savedOnly.checked ? '<div class="empty">'+(savedParks.size?'No saved car parks match these filters.':'No saved car parks yet. Turn off Saved only and tap Save on a car park.')+'</div>' :
   accessibleOnly.checked ? '<div class="empty">No matching car parks have published accessible bays.</div>' : '<div class="empty">No car parks match that search.</div>';
 }
-document.getElementById('towns').addEventListener('click',e=>{const b=e.target.closest('button[data-town]');if(!b)return;town=b.dataset.town;document.querySelectorAll('.town').forEach(x=>x.classList.toggle('active',x===b));render()});
-document.getElementById('search').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render()});
+document.getElementById('towns').addEventListener('click',e=>{const b=e.target.closest('button[data-town]');if(!b)return;town=b.dataset.town;townButtons.forEach(button=>button.classList.toggle('active',button===b));render()});
+search.addEventListener('input',()=>{query=search.value.trim().toLowerCase();render()});
 accessibleOnly.addEventListener('change',render);
 savedOnly.addEventListener('change',render);
 cards.addEventListener('click',event=>{
@@ -153,6 +154,10 @@ nearButton.addEventListener('click',()=>{
   nearButton.disabled=true;
   nearStatus.textContent='Finding your location…';
   navigator.geolocation.getCurrentPosition(({coords})=>{
+    town='All';
+    query='';
+    search.value='';
+    townButtons.forEach(button=>button.classList.toggle('active',button.dataset.town==='All'));
     for(const [,,,,,id,latitude,longitude] of parks){
       nearbyDistances.set(id,distanceInMiles(coords,latitude,longitude));
     }
@@ -165,7 +170,9 @@ nearButton.addEventListener('click',()=>{
     link.target='_blank';
     link.rel='noreferrer';
     link.textContent='Search for nearby parking in '+(useAppleMaps?'Apple Maps':'Google Maps')+' ↗';
-    nearStatus.replaceChildren(link);
+    const scope=savedOnly.checked || accessibleOnly.checked ? 'matching your filters' : 'across Thanet';
+    const precision=coords.accuracy>250 ? ' Your location is approximate.' : '';
+    nearStatus.replaceChildren('Showing closest car parks '+scope+'.'+precision+' ',link);
     nearButton.disabled=false;
   },error=>{
     nearbyDistances.clear();
@@ -174,7 +181,7 @@ nearButton.addEventListener('click',()=>{
       ? 'Location access is off. Allow it in your browser or search for a town.'
       : 'Could not find your location. Try again or search for a town.';
     nearButton.disabled=false;
-  },{timeout:10000,maximumAge:0});
+  },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
 });
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 render();
