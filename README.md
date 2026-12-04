@@ -1,37 +1,32 @@
 # PARKLY
 
-A smarter way to find available parking across the UK.
+A smarter way to find parking across the UK.
 
-## Our vision
+## Pilot
+Thanet, Kent — starting with Margate, Broadstairs, Ramsgate, Birchington and Westgate-on-Sea.
 
-PARKLY is a premium parking discovery platform designed to bring all types of parking into one place, with a long-term ambition to show trustworthy availability at individual-bay level.
+## Sprint 001 prototype
+An iPhone-first Expo + React Native + TypeScript prototype with:
+- Map centred on Thanet
+- Town-centre area pins and category filters
+- Parking discovery detail panel
+- Apple Maps directions on iOS (Google Maps on Android)
 
-## Initial pilot
+**Data honesty:** current pins are illustrative town-centre discovery anchors. They are not surveyed parking bays, car-park entrances, live availability, or confirmed prices. Availability is unknown throughout this prototype.
 
-Thanet, Kent, United Kingdom — with initial discovery focused on Margate, Broadstairs and Ramsgate, then extending to Birchington, Westgate-on-Sea and surrounding areas.
+## Run locally
+1. Install Node.js LTS.
+2. Run `npm install`.
+3. Run `npx expo start`.
+4. Scan the QR code using Expo Go, or create a development build for native testing.
 
-Thanet offers a varied pilot environment: town centres, residential streets, seafronts, visitor destinations, public car parks and private parking opportunities. Thanet District Council publishes parking inventory and restriction information that can be assessed as a starting point for the product. Published inventory does not mean live vacancy data is available.
+## Official Thanet data to investigate
+- [Parking statistics and inventory](https://www.thanet.gov.uk/info-pages/parking-statistics/)
+- [Car parks and charges](https://www.thanet.gov.uk/info-pages/car-parks/)
+- [On-street parking charges and bay counts](https://www.thanet.gov.uk/info-pages/on-street-parking-charges/)
+- [Traffic Regulation Orders map](https://thanet.traffweb.app/traffweb/1/TrafficOrders)
+- [Parking and roads hub](https://www.thanet.gov.uk/services/parking-and-roads/)
 
-## Parking categories
+These sources provide parking inventory, restrictions and tariff information, not a live feed of vacant individual bays. Confirm reuse terms, formats and permissions before importing.
 
-- On-street parking bays
-- Public car parks
-- Private car parks
-- Private driveways and bookable private spaces
-
-## Development
-
-iPhone first, followed by Android. Proposed initial stack: React Native, Expo and TypeScript, with backend and map providers to be confirmed after checking cost, coverage and licensing.
-
-## Availability principles
-
-- Do not claim a bay is vacant without trustworthy, current evidence.
-- Label live, recently reported, predicted and unknown availability distinctly.
-- Record the source and last-updated time for parking information.
-- Expired observations become unknown, not available.
-
-## Status
-
-Sprint 001 — product foundation and Thanet pilot discovery.
-
-See [docs/SPRINT_001_PLAN.md](docs/SPRINT_001_PLAN.md) for the detailed plan.
+See [docs/SPRINT_001_PLAN.md](docs/SPRINT_001_PLAN.md) for product scope and technical plan.
